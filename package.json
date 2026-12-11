@@ -8,9 +8,9 @@
   "scripts": {
     "data": "node scripts/pack-data.js",
     "vendor": "node scripts/vendor.js",
-    "dev": "node scripts/pack-data.js && node scripts/serve.js",
+    "dev": "node scripts/pack-data.js && node --env-file-if-exists=.env scripts/serve.js",
     "test": "node --test \"test/*.test.js\"",
-    "build": "node scripts/pack-data.js && node scripts/build.js",
+    "build": "node scripts/pack-data.js && node --env-file-if-exists=.env scripts/build.js",
     "check": "npm run build && npm test"
   },
   "devDependencies": {

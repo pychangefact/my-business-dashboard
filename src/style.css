@@ -10,7 +10,7 @@
   --brand: #5A1A2B;        /* 深酒红: emphasis, the reporting date, the dark alert card */
   --brand-soft: #F3E1E8;   /* rose tint: selected menu item, the main figure's card */
   --brand-ink: #5A1A2B;    /* text on the rose tint (10:1) */
-  --gold: #B8963E;         /* 古铜金: decoration only (the logo stripe) */
+  --gold: #B8963E;         /* 古铜金: decoration only */
   --page: #EFEDE9;         /* canvas behind the cards */
   --surface: #FFFFFF;      /* cards */
   --surface-2: #F5F3EF;    /* soft fill: hover, tracks, code, side panel items */
@@ -70,7 +70,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 .ico { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
-.brand-mark { width: 22px; height: 22px; border-radius: 7px; background: var(--brand); box-shadow: inset 0 -5px 0 var(--gold); flex: none; }
+.brand-mark { width: 16px; height: 44px; flex: none; }
 
 /* shell */
 .shell { min-height: 100vh; }

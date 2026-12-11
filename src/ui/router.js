@@ -12,10 +12,18 @@ export function registerPage(id, render) { pages.set(id, render); }
 export function pageIds() { return [...pages.keys()]; }
 export function onBeforeRender(fn) { hooks.beforeRender = fn; }
 
+// Put the page's name in the address (#tasks) so a reload returns to it. A file preview that
+// embeds the page (an about:srcdoc frame, as in the Claude app) does not allow changing the
+// address; the dashboard then works without it.
+function rememberInAddress(page) {
+  if (location.hash.slice(1) === page) return;
+  try { history.replaceState(null, '', '#' + page); } catch { /* embedded preview */ }
+}
+
 export function navigate(page, { focus = true } = {}) {
   if (!pages.has(page)) page = 'overview';
   view.page = page;
-  if (location.hash.slice(1) !== page) history.replaceState(null, '', '#' + page);
+  rememberInAddress(page);
   hooks.beforeRender();
   const root = $('#page');
   root.textContent = '';

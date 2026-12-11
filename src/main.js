@@ -7,7 +7,7 @@ import { setLocale, tr, tl } from './i18n/i18n.js';
 import { openStorage, createStateStore, adoptSharedSettings } from './storage/local-state.js';
 import { view, scenario, isExcel } from './ui/view-state.js';
 import { h, t } from './ui/dom.js';
-import { registerPage, navigate, onBeforeRender } from './ui/router.js';
+import { registerPage, navigate, onBeforeRender, pageIds } from './ui/router.js';
 import { initShell, refreshShell } from './ui/shell.js';
 import { renderOverview } from './ui/pages/overview.js';
 import { renderSales } from './ui/pages/sales.js';
@@ -66,7 +66,19 @@ function boot() {
   initShell();
   onBeforeRender(refreshShell);
   window.addEventListener('hashchange', () => navigate(location.hash.slice(1) || 'overview'));
+  if (location.protocol === 'about:') followLinksInPlace();
   navigate(location.hash.slice(1) || 'overview', { focus: false });
+}
+
+// In an embedded preview (an about:srcdoc frame, as in the Claude app) a link such as #tasks
+// would load the preview's host page instead, so open the dashboard's own page directly.
+function followLinksInPlace() {
+  document.addEventListener('click', e => {
+    const href = e.target.closest?.('a[href^="#"]')?.getAttribute('href');
+    if (!href || e.defaultPrevented) return;
+    e.preventDefault();
+    if (pageIds().includes(href.slice(1))) navigate(href.slice(1));
+  });
 }
 
 boot();
